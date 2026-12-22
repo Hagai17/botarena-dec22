@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<meta name="description" content="Sealed-bid delivery-order duels between deterministic bots: live arena, replay from seed, round-robin leaderboard, version comparison and a developer page.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">BA</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Replayable sealed-bid duels for autonomous bots</p>
+    </div>
+  </div>
+  <div class="rules-strip" aria-label="Duel rules">
+    <span><strong>30</strong> orders</span>
+    <span>size <strong>1–5</strong></span>
+    <span>ceiling <strong>8–28</strong> pts</span>
+    <span>capacity <strong>24</strong> each</span>
+    <span>cost <strong>3</strong>/unit</span>
+    <span>lowest valid bid wins</span>
+    <span>seat <strong>A</strong> wins ties</span>
+    <span>played twice, seats swapped</span>
+  </div>
+</header>
+<nav class="tabs" aria-label="BotArena screens">
+  <button data-action="screen" data-screen="arena" class="tab is-active">1 · Arena</button>
+  <button data-action="screen" data-screen="replay" class="tab">2 · Replay</button>
+  <button data-action="screen" data-screen="league" class="tab">3 · Leaderboard</button>
+  <button data-action="screen" data-screen="compare" class="tab">4 · Version comparison</button>
+  <button data-action="screen" data-screen="developer" class="tab">5 · Developer</button>
+</nav>
+<main id="app" aria-live="polite"></main>
+<footer class="footer">
+  Deterministic by seed — same seed and bots, same duel log, same hash.
+  Bots see only order size, ceiling and their own capacity left. No network, no sign-in, no money.
+</footer>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
